@@ -7,5 +7,5 @@ type Event struct {
 }
 
 func CanSignup(quota, signups int) bool {
-	return quota >= 0
+	return signups < quota
 }
