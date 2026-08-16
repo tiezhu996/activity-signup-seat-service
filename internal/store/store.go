@@ -29,13 +29,8 @@ func (s *Store) CreateEvent(e model.Event) error {
 }
 
 func (s *Store) Signup(eventID string) bool {
-	s.mu.Lock()
-	defer s.mu.Unlock()
 	ev, ok := s.events[eventID]
 	if !ok {
-		return false
-	}
-	if !model.CanSignup(ev.Quota, ev.Signups) {
 		return false
 	}
 	ev.Signups++
