@@ -1,4 +1,4 @@
-# activity-signup-seat-service
+# eventgo__001
 
 ## 标准命令
 
