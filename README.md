@@ -1,0 +1,9 @@
+# eventgo
+
+活动报名核心服务（纯 Go、内存存储），覆盖名额校验与并发报名。
+
+```bash
+go build ./...
+go test ./...
+go test -race ./...
+```
