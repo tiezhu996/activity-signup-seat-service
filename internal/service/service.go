@@ -2,6 +2,7 @@ package service
 
 import (
 	"sync"
+	"sync/atomic"
 
 	"eventgo/internal/store"
 )
@@ -12,16 +13,16 @@ func New(s *store.Store) *Service { return &Service{store: s} }
 
 func (s *Service) BatchSignup(eventIDs []string) int {
 	var wg sync.WaitGroup
-	success := 0
+	var success atomic.Int64
 	for _, id := range eventIDs {
+		wg.Add(1)
 		go func(eventID string) {
-			wg.Add(1)
 			defer wg.Done()
 			if s.store.Signup(eventID) {
-				success++
+				success.Add(1)
 			}
 		}(id)
 	}
 	wg.Wait()
-	return success
+	return int(success.Load())
 }
